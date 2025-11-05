@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events · C V Raman Global University</title>
+  <meta name="description" content="Explore workshops, symposiums, hackathons, cultural fests, and campus happenings at C V Raman Global University, Bhubaneswar." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="campus.jpg" />
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">C V Raman Global University</a>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="--bg:url('campus.jpg')"></div>
+    <div class="container">
+      <h1>Events</h1>
+      <p class="lede">Stay updated with academic, cultural, and innovation-driven events on campus.</p>
+      <div class="pill-row">
+        <span class="pill">Workshops</span>
+        <span class="pill">Talks</span>
+        <span class="pill">Hackathons</span>
+        <span class="pill">Fests</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+    <!-- UPCOMING EVENTS -->
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">Upcoming Events</h2>
+      </header>
+
+      <div class="grid-3" id="eventsGrid"></div>
+
+      <!-- Filters -->
+      <div class="panel" style="margin-top:16px;">
+        <form class="filters" id="eventFilters" role="search">
+          <input type="search" id="eq" placeholder="Search events..." aria-label="Search events" />
+          <select id="etype" aria-label="Filter by event type">
+            <option value="">All types</option>
+            <option>Workshop</option>
+            <option>Talk</option>
+            <option>Hackathon</option>
+            <option>Festival</option>
+          </select>
+          <select id="emonth" aria-label="Filter by month"></select>
+        </form>
+      </div>
+    </section>
+
+    <!-- THIS WEEK -->
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">This Week on Campus</h2>
+      </header>
+      <div class="grid-4" id="weekSchedule"></div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 C V Raman Global University, Bhubaneswar · All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPT ========== -->
+  <script>
+  (function(){
+    const events = [
+      {title:'Tech Symposium 2025', type:'Talk', date:'2025-11-10T10:00:00', venue:'Auditorium', desc:'Keynotes on AI, 5G, and Robotics.', href:'event-detail.html'},
+      {title:'Design Thinking Workshop', type:'Workshop', date:'2025-11-18T14:00:00', venue:'Idea Lab', desc:'Hands-on sprint with mentors.', href:'#'},
+      {title:'Cultural Fest', type:'Festival', date:'2026-01-15T17:00:00', venue:'Main Ground', desc:'Music, dance, and food stalls.', href:'#'},
+      {title:'48-hr Hackathon', type:'Hackathon', date:'2025-12-05T09:00:00', venue:'Innovation Hub', desc:'Build solutions with prizes.', href:'#'},
+      {title:'Research Colloquium', type:'Talk', date:'2025-12-12T11:00:00', venue:'Seminar Hall', desc:'Doctoral presentations and posters.', href:'#'}
+    ];
+
+    const grid = document.getElementById('eventsGrid');
+    const schedule = document.getElementById('weekSchedule');
+    const q = document.getElementById('eq');
+    const t = document.getElementById('etype');
+    const m = document.getElementById('emonth');
+
+    // Populate month filter
+    const months = Array.from(new Set(events.map(e => new Date(e.date).getMonth()))).sort((a,b) => a-b);
+    m.innerHTML = '<option value="">All months</option>' + 
+      months.map(x => `<option value="${x}">${new Date(2000, x, 1).toLocaleString('default',{month:'long'})}</option>`).join('');
+
+    // Date badge
+    function dateBadge(d){
+      const dt = new Date(d);
+      const day = dt.getDate().toString().padStart(2,'0');
+      const mon = dt.toLocaleString('default',{month:'short'});
+      return `<div class="date-badge"><span>${day}</span><em>${mon}</em></div>`;
+    }
+
+    // Render event cards
+    function renderCards(items){
+      if (!items.length){
+        grid.innerHTML = '<div class="muted">No events found.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(e => `
+        <article class="card event-card">
+          <a class="stretched" href="${e.href}"></a>
+          ${dateBadge(e.date)}
+          <div class="ec-body">
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+            <div class="chips">
+              <span class="chip">${e.type}</span>
+              <span class="chip">${e.venue}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Apply filters
+    function apply(){
+      const text = (q.value || '').toLowerCase();
+      const type = t.value;
+      const month = m.value;
+
+      const filtered = events.filter(e => {
+        const dt = new Date(e.date);
+        return (!type || e.type === type)
+          && (!month || dt.getMonth().toString() === month)
+          && (!text || e.title.toLowerCase().includes(text) || e.desc.toLowerCase().includes(text));
+      }).sort((a,b) => new Date(a.date) - new Date(b.date));
+
+      renderCards(filtered);
+      renderWeek(filtered);
+    }
+
+    // Render this week's schedule
+    function renderWeek(items){
+      const now = new Date();
+      const weekAhead = new Date(now);
+      weekAhead.setDate(now.getDate() + 7);
+
+      const thisWeek = items.filter(e => {
+        const ed = new Date(e.date);
+        return ed >= now && ed <= weekAhead;
+      });
+
+      if (!thisWeek.length){
+        schedule.innerHTML = '<div class="muted">No scheduled events this week.</div>';
+        return;
+      }
+
+      schedule.innerHTML = thisWeek.map(e => {
+        const dt = new Date(e.date);
+        const time = dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        return `
+          <article class="card schedule-item">
+            <h3>${e.title}</h3>
+            <p>${dt.toDateString()} • ${time} • ${e.venue}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Listeners
+    q.addEventListener('input', apply);
+    t.addEventListener('change', apply);
+    m.addEventListener('change', apply);
+
+    // Initial render
+    apply();
+  })();
+  </script>
+</body>
+</html>

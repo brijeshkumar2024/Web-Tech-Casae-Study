@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academics · C V Raman Global University</title>
+  <meta name="description" content="Explore programs, faculties, research, academic calendar and student resources at C V Raman Global University, Bhubaneswar." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="campus.jpg" />
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">C V Raman Global University</a>
+    </div>
+  </header>
+
+  <section class="page-hero" aria-label="Academic Overview">
+    <div class="page-hero-bg" style="--bg:url('campus.jpg')"></div>
+    <div class="container">
+      <h1>Academics</h1>
+      <p class="lede">Programs across disciplines, guided by renowned faculty and powered by research.</p>
+      <div class="pill-row">
+        <span class="pill">UG</span>
+        <span class="pill">PG</span>
+        <span class="pill">PhD</span>
+        <span class="pill">Lifelong Learning</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">Find Your Program</h2>
+        <p class="muted">Choose a pathway and start exploring</p>
+      </header>
+
+      <div class="grid-3 cards-compact">
+        <a class="card card-link" href="programs-ug.html" data-program="Undergraduate">
+          <div class="icon">🎓</div>
+          <h3>Undergraduate</h3>
+          <p>Industry-aligned B.Tech, B.Sc, BBA and more.</p>
+          <span class="tag">120+ majors</span>
+        </a>
+        <a class="card card-link" href="programs-pg.html" data-program="Postgraduate">
+          <div class="icon">📘</div>
+          <h3>Postgraduate</h3>
+          <p>Deep-dive M.Tech, M.Sc, MBA specializations.</p>
+          <span class="tag">70+ programs</span>
+        </a>
+        <a class="card card-link" href="programs-phd.html" data-program="Doctoral">
+          <div class="icon">🔬</div>
+          <h3>Doctoral</h3>
+          <p>Work with advisors on impactful, publishable research.</p>
+          <span class="tag">Funded positions</span>
+        </a>
+        <a class="card card-link" href="faculties-engineering.html" data-program="Engineering">
+          <div class="icon">🏗️</div>
+          <h3>Faculty of Engineering</h3>
+          <p>Flagship schools in CS, ECE, Mechanical and Civil.</p>
+          <span class="tag">9 departments</span>
+        </a>
+        <a class="card card-link" href="library.html" data-program="Library">
+          <div class="icon">📚</div>
+          <h3>Central Library</h3>
+          <p>Digital repositories, journals, and study spaces.</p>
+          <span class="tag">24×7 zones</span>
+        </a>
+        <a class="card card-link" href="exams.html" data-program="Exams">
+          <div class="icon">🧭</div>
+          <h3>Examination Cell</h3>
+          <p>Schedules, regulations, and academic support.</p>
+          <span class="tag">On-time results</span>
+        </a>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-accent" href="academic-calendar.html">View Academic Calendar</a>
+        <a class="btn" href="results.html">Check Results</a>
+      </div>
+    </section>
+
+    <section class="container section">
+      <header class="section-head"><h2 class="section-title">Why Study Here</h2></header>
+      <div class="grid-3">
+        <article class="card"><h3>Outcome-based Curriculum</h3><p>Updated syllabi, capstones, and open electives for real-world readiness.</p></article>
+        <article class="card"><h3>Hands-on Learning</h3><p>Maker spaces, living labs, industry projects, and internships.</p></article>
+        <article class="card"><h3>Mentored Research</h3><p>Join centres of excellence and publish with faculty mentors.</p></article>
+      </div>
+    </section>
+
+    <section class="container section faq">
+      <header class="section-head"><h2 class="section-title">FAQs</h2></header>
+      <div class="grid-3">
+        <details class="card"><summary>How do I choose electives?</summary><p>Electives open every term. Browse options on the portal and register before the add/drop deadline.</p></details>
+        <details class="card"><summary>Are there honours and minors?</summary><p>Yes. Earn an honours by completing extra credits or add a minor from another school.</p></details>
+        <details class="card"><summary>Can I transfer credits?</summary><p>Requests are evaluated by the Board of Studies. Submit syllabi and transcripts for mapping.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="programDialog" class="program-dialog">
+    <form method="dialog" class="dialog-content">
+      <header class="dialog-header">
+        <h3 id="dialogTitle">Program Details</h3>
+        <button class="close" aria-label="Close">×</button>
+      </header>
+      <div class="dialog-body">
+        <div class="facts">
+          <div><strong>Duration:</strong> <span id="factDuration"></span></div>
+          <div><strong>Intake:</strong> <span id="factIntake"></span></div>
+          <div><strong>Last Year Cut-off:</strong> <span id="factCutoff"></span></div>
+          <div><strong>Application Deadline:</strong> <span id="factDeadline"></span></div>
+        </div>
+        <h4>Sample Courses</h4>
+        <ul id="courses" class="list"></ul>
+      </div>
+      <footer class="dialog-footer">
+        <a class="btn btn-accent" id="dialogCta" href="#">View Details</a>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const dialog = document.getElementById('programDialog');
+    const title = document.getElementById('dialogTitle');
+    const duration = document.getElementById('factDuration');
+    const intake = document.getElementById('factIntake');
+    const cutoff = document.getElementById('factCutoff');
+    const deadline = document.getElementById('factDeadline');
+    const coursesList = document.getElementById('courses');
+    const cta = document.getElementById('dialogCta');
+
+    const courseBank = {
+      Undergraduate: ["Data Structures", "Thermodynamics", "Microeconomics", "Design Thinking", "Signals & Systems", "Probability"],
+      Postgraduate: ["Advanced Algorithms", "Financial Analytics", "Machine Design", "Cloud Computing", "Bioinformatics", "Operations Strategy"],
+      Doctoral: ["Research Methods", "Scholarly Writing", "Advanced Statistics", "Seminar Series", "Teaching Practicum"],
+      Engineering: ["Computer Networks", "VLSI Basics", "Fluid Mechanics", "Structural Analysis", "Embedded Systems"],
+      Library: ["Research Databases", "Scholarly Search", "Citation Management", "Open Access"],
+      Exams: ["Assessment Policy", "Grade Improvement", "Academic Integrity"]
+    };
+
+    function randomPick(arr, n) {
+      const copy = [...arr];
+      return Array.from({ length: n }, () => copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    }
+
+    function logicalRandomFacts(type) {
+      const now = new Date();
+      const monthsAhead = Math.floor(Math.random() * 3) + 1;
+      const deadlineDate = new Date(now.getFullYear(), now.getMonth() + monthsAhead, Math.floor(Math.random() * 20) + 8);
+      const facts = {
+        Undergraduate: { duration: `4 years`, intake: `${300 + Math.floor(Math.random() * 400)} seats`, cutoff: `${70 + Math.floor(Math.random() * 20)}%`, deadline: deadlineDate },
+        Postgraduate: { duration: `2 years`, intake: `${120 + Math.floor(Math.random() * 180)} seats`, cutoff: `${65 + Math.floor(Math.random() * 25)}%`, deadline: deadlineDate },
+        Doctoral: { duration: `3–5 years`, intake: `${20 + Math.floor(Math.random() * 30)} positions`, cutoff: `GATE/NET qualified`, deadline: deadlineDate },
+        Engineering: { duration: `Varies`, intake: `Dept-wise`, cutoff: `Merit + entrance`, deadline: deadlineDate },
+        Library: { duration: `—`, intake: `—`, cutoff: `—`, deadline: deadlineDate },
+        Exams: { duration: `—`, intake: `—`, cutoff: `—`, deadline: deadlineDate }
+      };
+      return facts[type] || facts.Engineering;
+    }
+
+    document.querySelectorAll('.card-link').forEach(link => {
+      link.addEventListener('click', e => {
+        const type = link.dataset.program;
+        if (!type) return;
+        e.preventDefault();
+        const facts = logicalRandomFacts(type);
+        title.textContent = `${type} — Quick Glance`;
+        duration.textContent = facts.duration;
+        intake.textContent = facts.intake;
+        cutoff.textContent = facts.cutoff;
+        const d = facts.deadline;
+        deadline.textContent = `${d.getDate()} ${d.toLocaleString('default', { month: 'short' })} ${d.getFullYear()}`;
+        const bank = courseBank[type] || courseBank.Engineering;
+        coursesList.innerHTML = randomPick(bank, Math.min(3, bank.length)).map(c => `<li>${c}</li>`).join('');
+        cta.href = link.href;
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  });
+  </script>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 C V Raman Global University · All rights reserved.</div>
+  </footer>
+</body>
+</html>

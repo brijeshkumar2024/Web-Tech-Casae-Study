@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notices & Announcements · C V Raman Global University</title>
+  <meta name="description" content="Latest notices, announcements, circulars, newsletters and updates from C V Raman Global University, Bhubaneswar." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">C V Raman Global University</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" style="background:var(--brand-primary); color:#fff;">
+      <div class="container">
+        <h1>Notices & Announcements</h1>
+        <p class="lede">Academic circulars, exam updates, event news, and official university communications.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">Latest Updates</h2>
+      </header>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <form id="filters" class="filters" role="search">
+          <input type="search" id="q" placeholder="Search notices..." aria-label="Search notices" />
+          <select id="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option>Notice</option>
+            <option>Announcement</option>
+            <option>Exam</option>
+            <option>Event</option>
+            <option>Newsletter</option>
+          </select>
+          <select id="year" aria-label="Filter by year"></select>
+        </form>
+      </div>
+
+      <div class="panel">
+        <ul id="noticeList" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 C V Raman Global University, Bhubaneswar · All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const notices = [
+      { title: 'Academic Calendar 2025–26', date: '2025-04-30', type: 'Notice', href: 'academic-calendar.html' },
+      { title: 'Exam Cell Update: Revised Timetable', date: '2025-05-15', type: 'Exam', href: 'exams.html' },
+      { title: 'Newsletter Q2 Released', date: '2025-06-30', type: 'Newsletter', href: 'notice-detail.html' },
+      { title: 'Admissions Helpdesk Week', date: '2025-11-10', type: 'Announcement', href: 'admissions.html' },
+      { title: 'Tech Symposium Registration', date: '2025-11-20', type: 'Event', href: 'event-detail.html' },
+      { title: 'Holiday Circular', date: '2025-12-22', type: 'Notice', href: '#' },
+      { title: 'Mid-Sem Examination Guidelines', date: '2026-02-05', type: 'Exam', href: '#' }
+    ];
+
+    const list = document.getElementById('noticeList');
+    const q = document.getElementById('q');
+    const category = document.getElementById('category');
+    const year = document.getElementById('year');
+
+    // Populate year dropdown
+    const years = [...new Set(notices.map(n => new Date(n.date).getFullYear()))].sort((a, b) => b - a);
+    year.innerHTML = '<option value="">All years</option>' + years.map(y => `<option>${y}</option>`).join('');
+
+    function render(items) {
+      if (!items.length) {
+        list.innerHTML = '<li class="muted">No notices found.</li>';
+        return;
+      }
+      list.innerHTML = items.map(n => {
+        const d = new Date(n.date);
+        const ds = `${String(d.getDate()).padStart(2, '0')} ${d.toLocaleString('default', { month: 'short' })} ${d.getFullYear()}`;
+        return `
+          <li data-type="${n.type}" data-year="${d.getFullYear()}">
+            <a href="${n.href}">${n.title}</a>
+            <span><span class="badge">${n.type}</span> ${ds}</span>
+          </li>`;
+      }).join('');
+    }
+
+    function apply() {
+      const text = (q.value || '').toLowerCase();
+      const cat = category.value;
+      const yr = year.value;
+      const filtered = notices.filter(n => {
+        const d = new Date(n.date);
+        return (!cat || n.type === cat)
+          && (!yr || d.getFullYear().toString() === yr)
+          && (!text || n.title.toLowerCase().includes(text));
+      }).sort((a, b) => new Date(b.date) - new Date(a.date));
+      render(filtered);
+    }
+
+    q.addEventListener('input', apply);
+    category.addEventListener('change', apply);
+    year.addEventListener('change', apply);
+    apply();
+  });
+  </script>
+</body>
+</html>

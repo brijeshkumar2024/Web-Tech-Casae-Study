@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Departments · C V Raman Global University</title>
+  <meta name="description" content="Explore academic departments, programs, laboratories and key contacts at C V Raman Global University, Bhubaneswar." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="campus.jpg" />
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/">C V Raman Global University</a>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="--bg:url('campus.jpg')"></div>
+    <div class="container">
+      <h1>Departments</h1>
+      <p class="lede">Browse schools and departments — discover programs, labs, and research areas.</p>
+      <div class="pill-row">
+        <span class="pill">Engineering</span>
+        <span class="pill">Sciences</span>
+        <span class="pill">Management</span>
+        <span class="pill">Humanities</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <!-- All Departments -->
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">All Departments</h2>
+      </header>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <form class="filters" id="deptFilters" role="search">
+          <input type="search" id="dq" placeholder="Search departments..." aria-label="Search departments" />
+          <select id="dcat" aria-label="Filter by school">
+            <option value="">All schools</option>
+            <option>Engineering</option>
+            <option>Sciences</option>
+            <option>Management</option>
+            <option>Humanities</option>
+          </select>
+        </form>
+      </div>
+
+      <div class="grid-3" id="deptGrid"></div>
+    </section>
+
+    <!-- Featured Faculty & Labs -->
+    <section class="container section">
+      <header class="section-head">
+        <h2 class="section-title">Featured Faculty & Labs</h2>
+      </header>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Dr. Santosh Kumar Sharma</h3>
+          <p>Professor, Computer Science & Engineering. Research: Computer Vision & Edge AI.</p>
+        </article>
+
+        <article class="card">
+          <h3>Mr. Prakash Chandra Sahu</h3>
+          <p>Professor, Computer Science & Engineering.</p>
+        </article>
+
+        <article class="card">
+          <h3>Mrs. Swati Sipra Das</h3>
+          <p>Professor, Computer Science & Engineering.</p>
+        </article>
+
+        <article class="card">
+          <h3>Advanced Materials Lab</h3>
+          <p>Facilities for micro-structure analysis and additive manufacturing.</p>
+        </article>
+
+        <article class="card">
+          <h3>FinTech Lab</h3>
+          <p>Applied analytics, blockchain prototypes, and financial inclusion projects.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      © 2025 C V Raman Global University, Bhubaneswar · All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPT ========== -->
+  <script>
+  (function(){
+    const departments = [
+      {name:'Computer Science & Engineering', school:'Engineering', programs:['B.Tech','M.Tech','PhD'], href:'#', about:'AI, Systems, Data and Networks.'},
+      {name:'Electronics & Communication Engineering', school:'Engineering', programs:['B.Tech','M.Tech','PhD'], href:'#', about:'VLSI, Communications, Signal Processing.'},
+      {name:'Mechanical Engineering', school:'Engineering', programs:['B.Tech','M.Tech','PhD'], href:'#', about:'Design, Manufacturing, Thermal Sciences.'},
+      {name:'Civil Engineering', school:'Engineering', programs:['B.Tech','M.Tech','PhD'], href:'#', about:'Structures, Geotech, Water Resources, Transportation.'},
+      {name:'Physics', school:'Sciences', programs:['B.Sc','M.Sc','PhD'], href:'#', about:'Condensed Matter, Photonics, Materials Science.'},
+      {name:'Chemistry', school:'Sciences', programs:['B.Sc','M.Sc','PhD'], href:'#', about:'Organic, Inorganic, and Analytical Chemistry.'},
+      {name:'Mathematics', school:'Sciences', programs:['B.Sc','M.Sc','PhD'], href:'#', about:'Applied Mathematics and Statistics.'},
+      {name:'Management Studies', school:'Management', programs:['BBA','MBA','PhD'], href:'#', about:'Marketing, Finance, Operations, and Analytics.'},
+      {name:'Humanities & Social Sciences', school:'Humanities', programs:['BA','MA','PhD'], href:'#', about:'Economics, English, Psychology, Sociology.'}
+    ];
+
+    const grid = document.getElementById('deptGrid');
+    const q = document.getElementById('dq');
+    const cat = document.getElementById('dcat');
+
+    function card(d){
+      const tags = d.programs.map(p => `<span class="chip">${p}</span>`).join('');
+      return `
+        <article class="card dept-card">
+          <h3>${d.name}</h3>
+          <p class="muted">School of ${d.school}</p>
+          <p>${d.about}</p>
+          <div class="chips">${tags}</div>
+          <div class="cta-row" style="margin-top:10px;">
+            <a class="btn" href="${d.href}">View Details</a>
+          </div>
+        </article>`;
+    }
+
+    function render(items){
+      if(!items.length){
+        grid.innerHTML = '<div class="muted">No departments found.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(card).join('');
+    }
+
+    function apply(){
+      const text = (q.value || '').toLowerCase();
+      const school = cat.value;
+      const filtered = departments
+        .filter(d => (!school || d.school === school) &&
+                     (!text || d.name.toLowerCase().includes(text) || d.about.toLowerCase().includes(text)))
+        .sort((a,b) => a.name.localeCompare(b.name));
+      render(filtered);
+    }
+
+    q.addEventListener('input', apply);
+    cat.addEventListener('change', apply);
+    apply();
+  })();
+  </script>
+</body>
+</html>
